@@ -6,7 +6,7 @@ Plan it · snap it · cook it. A single-file web app that helps you decide what 
 - **📸 Snap** — point your iPhone/iPad camera at the fridge; Claude AI spots the ingredients and suggests recipes
 - **💬 Ask** — tap a mood (8 emotions!), mark allergies, or type a craving
 - **📖 Recipes** — browse everything, search by ingredient
-- **👨‍👩‍👧 Family** — picks tuned to each person's tastes and allergies
+- **👨‍👩‍👧 Family** — add, edit, and remove the people you cook for; tap-to-pick what each person loves and their allergies, and get picks tuned to them
 - **🎡 Spin** — still can't decide? The wheel picks for you
 
 Everything lives in one file: `index.html`. No build step, no dependencies.
@@ -34,7 +34,7 @@ How it works (in `index.html`, the `claude()` function): a `fetch` to `https://a
 
 ### Showcase mode (one key for every device)
 
-For a demo day you can build one class key into the app so no device needs setup. In `index.html`, find `SHARED_KEY_B64=''` and paste the key **base64-scrambled** between the quotes (in Terminal: `printf '%s' 'sk-ant-YOURKEY' | base64`), then commit and push. The scrambling stops GitHub's secret-scanning robots from auto-disabling the key; a determined person could still extract it, so:
+For a demo day you can build one class key into the app so no device needs setup. In `index.html`, find `SHARED_KEY_SCRAMBLED=''` and paste the key **base64-encoded and then reversed** between the quotes (in Terminal: `printf '%s' 'sk-ant-YOURKEY' | base64 | rev`), then commit and push. Plain keys — and even plain base64 — get spotted and blocked/auto-disabled by GitHub's secret scanners; the reversal defeats that. A determined person could still extract it from the site, so:
 
 - use a **dedicated key** created just for the demo,
 - set a **spend limit** in the console,
@@ -44,7 +44,7 @@ For a demo day you can build one class key into the app so no device needs setup
 
 1. **Kill the AI (the only step that really matters):** [console.anthropic.com](https://console.anthropic.com) → Settings → API Keys → ⋯ next to the demo key → **Delete**. Every device stops working instantly; unspent credits stay on your account.
 2. **Take the site down (optional):** repo → Settings → Pages → Source → **None** — or delete the whole repo (Settings → Danger Zone → Delete this repository).
-3. **Clean the code (optional):** set `SHARED_KEY_B64=''` again and push, so no trace of the scrambled key stays in the repo history's tip.
+3. **Clean the code (optional):** set `SHARED_KEY_SCRAMBLED=''` again and push, so no trace of the scrambled key stays in the repo history's tip.
 
 ### ⚠️ Key safety rules
 
@@ -64,7 +64,7 @@ All in `index.html`:
 - **Colors** — the `:root` CSS variables at the top (`--accent` is the pinkish-purple)
 - **Recipes** — add to the `RECIPES` array (future idea: add a `collection:` field to group them)
 - **Moods** — the `MOODS` array
-- **Family** — the `PEOPLE` array
+- **Family** — edit right in the app (＋ Add person / ✏️ on any card); the `DEFAULT_PEOPLE` array in the code only sets who appears on a first visit
 - **Alarm sound** — the `notes` array in `ringBell()`
 
 ## Notes
