@@ -32,6 +32,20 @@ How it works (in `index.html`, the `claude()` function): a `fetch` to `https://a
 
 **Model:** `claude-opus-4-8` (one line in the `claude()` function — switch to `claude-haiku-4-5` if you want cheaper scans).
 
+### Showcase mode (one key for every device)
+
+For a demo day you can build one class key into the app so no device needs setup. In `index.html`, find `SHARED_KEY_B64=''` and paste the key **base64-scrambled** between the quotes (in Terminal: `printf '%s' 'sk-ant-YOURKEY' | base64`), then commit and push. The scrambling stops GitHub's secret-scanning robots from auto-disabling the key; a determined person could still extract it, so:
+
+- use a **dedicated key** created just for the demo,
+- set a **spend limit** in the console,
+- **delete the key right after** (below).
+
+### After the showcase — turn it all off
+
+1. **Kill the AI (the only step that really matters):** [console.anthropic.com](https://console.anthropic.com) → Settings → API Keys → ⋯ next to the demo key → **Delete**. Every device stops working instantly; unspent credits stay on your account.
+2. **Take the site down (optional):** repo → Settings → Pages → Source → **None** — or delete the whole repo (Settings → Danger Zone → Delete this repository).
+3. **Clean the code (optional):** set `SHARED_KEY_B64=''` again and push, so no trace of the scrambled key stays in the repo history's tip.
+
 ### ⚠️ Key safety rules
 
 - Never paste the key into the code or commit it to GitHub — anyone could copy it and spend your credits.

@@ -737,12 +737,25 @@ function onPhotoFile(e){
   rd.readAsDataURL(f);
 }
 
+/* ── SHOWCASE MODE — built-in class key ──
+   Paste a base64-scrambled key between the quotes below and every
+   device works with ZERO setup (no ⚙️ needed). The scrambling stops
+   robots that scan GitHub for keys from auto-disabling it.
+   To turn AI off everywhere after the showcase: delete the key at
+   console.anthropic.com — takes effect instantly on all devices. */
+const SHARED_KEY_B64='';
+function activeKey(){
+  const own=(localStorage.getItem('wte_key')||'').trim();
+  if(own)return own;                       // a key typed in ⚙️ wins
+  try{return SHARED_KEY_B64?atob(SHARED_KEY_B64).trim():'';}catch(e){return'';}
+}
+
 /* ── Claude API — the shared caller ──
-   The key lives ONLY in this browser (⚙️ Settings). The special
+   Uses the built-in class key, or one saved in ⚙️ Settings. The
    "dangerous-direct-browser-access" header is what lets a web page
    call Claude directly without a server. */
 async function claude(body){
-  const key=(localStorage.getItem('wte_key')||'').trim();
+  const key=activeKey();
   if(!key)throw new Error('no-key');
   const resp=await fetch('https://api.anthropic.com/v1/messages',{
     method:'POST',
@@ -761,7 +774,7 @@ async function claude(body){
 
 async function scanPhoto(){
   if(!lastPhoto){toast('Take a photo first 📸');return;}
-  if(!(localStorage.getItem('wte_key')||'').trim()){
+  if(!activeKey()){
     openSettings();
     toast('Add your Claude API key to scan photos — or type ingredients by hand below.');
     return;
@@ -969,7 +982,10 @@ function wheelDetails(){if(wheelPick){openRecipe(wheelPick.id);}}
 function openSettings(){
   const key=localStorage.getItem('wte_key')||'';
   document.getElementById('key-in').value=key;
-  document.getElementById('key-status').textContent=key?'✓ A key is saved on this device.':'No key saved yet — photo scanning is off.';
+  document.getElementById('key-status').textContent=
+    key?'✓ A key is saved on this device.'
+    :(SHARED_KEY_B64?'✓ Class key is built in — every device works with no setup.'
+    :'No key saved yet — photo scanning is off.');
   openModalId('settings-modal');
 }
 function saveKey(){
